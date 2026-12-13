@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { prisma } from "@/lib/prisma";
 
 function getFormattedDate(): string {
   const now = new Date();
@@ -12,8 +13,54 @@ function getFormattedDate(): string {
   return `${capitalizedWeekday}, ${day} de ${month} de ${year}`;
 }
 
-export default function Header() {
+function toRoman(num: number): string {
+  const map: [number, string][] = [
+    [10, "X"],
+    [9, "IX"],
+    [5, "V"],
+    [4, "IV"],
+    [1, "I"],
+  ];
+  let n = num;
+  let result = "";
+  for (const [value, symbol] of map) {
+    while (n >= value) {
+      result += symbol;
+      n -= value;
+    }
+  }
+  return result || String(num);
+}
+
+async function getHeaderEditionLabel(): Promise<string> {
+  try {
+    const config = await prisma.siteConfig.findUnique({
+      where: { id: "global" },
+      include: { activeEdition: { select: { year: true } } },
+    });
+
+    let year = config?.activeEdition?.year;
+    if (!year) {
+      const latest = await prisma.edition.findFirst({
+        orderBy: { year: "desc" },
+        select: { year: true },
+      });
+      year = latest?.year;
+    }
+
+    if (!year) return "EDIÇÃO III — ANO 2026";
+    const editionNumber = year >= 2024 ? toRoman(year - 2023) : null;
+    return editionNumber
+      ? `EDIÇÃO ${editionNumber} — ANO ${year}`
+      : `EDIÇÃO — ANO ${year}`;
+  } catch {
+    return "EDIÇÃO III — ANO 2026";
+  }
+}
+
+export default async function Header() {
   const currentDate = getFormattedDate();
+  const editionLabel = await getHeaderEditionLabel();
 
   return (
     <header className="w-full bg-parchment-50 border-b border-ink-900/20 pt-6 pb-3">
@@ -40,11 +87,11 @@ export default function Header() {
             </h1>
           </Link>
 
-          {/* Subtítulo institucional refinado com tom bordô e ornamentos ✦ */}
+          {/* Subtítulo institucional refinado com tom bordô e ornamentos */}
           <p className="mt-2 text-[11px] sm:text-xs md:text-sm font-sans font-semibold tracking-[0.2em] sm:tracking-[0.28em] uppercase text-accent-600 max-w-3xl mx-auto flex items-center justify-center gap-2">
-            <span className="text-[10px] sm:text-xs opacity-80 select-none">✦</span>
+            <span className="text-[10px] sm:text-xs opacity-80 select-none">*</span>
             <span>Simulação das Nações Unidas do Galdino</span>
-            <span className="text-[10px] sm:text-xs opacity-80 select-none">✦</span>
+            <span className="text-[10px] sm:text-xs opacity-80 select-none">*</span>
           </p>
         </div>
 
@@ -52,12 +99,10 @@ export default function Header() {
         <div className="border-t-2 border-b border-ink-900 py-1">
           <div className="flex w-full items-center text-[10px] sm:text-xs font-sans tracking-widest uppercase text-ink-600 px-2">
             <div className="flex-1 text-left font-medium">
-              <span suppressHydrationWarning>
-                {currentDate}
-              </span>
+              <span suppressHydrationWarning>{currentDate}</span>
             </div>
             <div className="text-center flex-shrink-0 font-bold text-ink-900 tracking-[0.16em]">
-              <span>EDIÇÃO III — ANO 2026</span>
+              <span>{editionLabel}</span>
             </div>
             <div className="flex-1 text-right font-medium">
               <span>UMA INICIATIVA ESTUDANTIL</span>
@@ -68,4 +113,3 @@ export default function Header() {
     </header>
   );
 }
-
