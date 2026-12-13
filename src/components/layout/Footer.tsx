@@ -49,8 +49,19 @@ export default function Footer() {
 
           <div className="md:col-span-3 flex flex-col gap-1">
             <p className="text-[11px] font-sans font-bold uppercase tracking-[0.16em] text-ink-900 mb-1">
-              Redação
+              Contato e Redação
             </p>
+            <p className="text-xs font-sans text-ink-700 py-1">
+              sinugaldinonf@gmail.com
+            </p>
+            <a
+              href="https://www.instagram.com/sinuga_galdino"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center text-xs font-sans uppercase tracking-[0.14em] text-ink-700 hover:text-accent-600"
+            >
+              Instagram @sinuga_galdino
+            </a>
             <Link
               href="/admin"
               className="inline-flex min-h-[44px] items-center text-xs font-sans uppercase tracking-[0.14em] text-ink-700 hover:text-accent-600"
@@ -61,7 +72,9 @@ export default function Footer() {
         </div>
 
         <div className="pt-4 flex flex-col sm:flex-row justify-between items-center gap-2 text-[11px] font-sans uppercase tracking-[0.14em] text-ink-600">
-          <span>Colégio Estadual Dr. Galdino do Valle Filho — Nova Friburgo</span>
+          <span>
+            Praça Conselheiro Dantas, s/n — Nova Friburgo, RJ
+          </span>
           <span>Repositório Oficial SINUGA</span>
         </div>
       </div>

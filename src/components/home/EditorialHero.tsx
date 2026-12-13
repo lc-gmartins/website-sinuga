@@ -85,21 +85,23 @@ export default function EditorialHero({
         >
           <article className="border-r-0 sm:border-r border-ink-900/20 sm:pr-6">
             <h3 className="font-serif text-xl font-bold text-ink-900 mb-2">
-              Formação de Delegações
+              Quem Pode Participar
             </h3>
             <p className="sinuga-body text-sm">
-              Cada comitê contará com guias de estudo elaborados pela equipe
-              acadêmica, estabelecendo regras de procedimento e posicionamento
-              diplomático.
+              Estudantes do 9º ano do Ensino Fundamental à 3ª série do Ensino
+              Médio, além de delegações externas. A preparação inclui a
+              &ldquo;Simulação da Simulação&rdquo; e entrega de DPO no
+              credenciamento.
             </p>
           </article>
           <article>
             <h3 className="font-serif text-xl font-bold text-ink-900 mb-2">
-              Imprensa e Cobertura
+              Comitês e Imprensa
             </h3>
             <p className="sinuga-body text-sm">
-              Durante os dias de sessão, a redação estudantil publicará boletins
-              contínuos e registros fotográficos no Plantão SINUGA.
+              Os trabalhos reúnem o Conselho de Segurança, o Tribunal Penal
+              Internacional, a equipe de Staff e o jornal SINUGA NEWS no
+              Plantão SINUGA.
             </p>
           </article>
         </section>
@@ -246,21 +248,23 @@ export default function EditorialHero({
       >
         <article className="border-b sm:border-b-0 sm:border-r border-ink-900/20 pb-4 sm:pb-0 sm:pr-6">
           <h3 className="font-serif text-xl font-bold text-ink-900 mb-2">
-            Protagonismo Estudantil
+            Origem na Escola Pública
           </h3>
           <p className="sinuga-body text-sm">
-            Organizada integralmente por estudantes em Nova Friburgo, a
-            simulação promove argumentação crítica, pesquisa geopolítica e
-            construção de consensos.
+            Fundada em 2024 pelos estudantes Lucas Guimarães Martins e June
+            Amorim de Abreu, com orientação da professora Cristina Leite Garcez,
+            a SINUGA democratizou as simulações da ONU na rede pública de Nova
+            Friburgo.
           </p>
         </article>
         <article>
           <h3 className="font-serif text-xl font-bold text-ink-900 mb-2">
-            Registro Documental
+            Comitês e SINUGA NEWS
           </h3>
           <p className="sinuga-body text-sm">
-            Cada edição permanece catalogada com seu tema central, datas
-            oficiais e boletins produzidos pela equipe de imprensa estudantil.
+            Cada edição mantém o Conselho de Segurança e o Tribunal Penal
+            Internacional, documentados pela imprensa estudantil em boletins e
+            no jornal oficial da simulação.
           </p>
         </article>
       </section>

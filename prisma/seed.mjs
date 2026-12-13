@@ -30,40 +30,62 @@ async function main() {
 
   const edition2024 = await prisma.edition.upsert({
     where: { year: 2024 },
-    update: {},
+    update: {
+      theme: "Guerra do Iraque (CS) e Caso Jean Pierre Bemba (TPI)",
+      description:
+        "Edição inaugural da SINUGA no Colégio Estadual Dr. Galdino do Valle Filho (11 a 13 de setembro de 2024), fundada por Lucas Guimarães Martins (Secretário-Geral) e June Amorim de Abreu (Subsecretário-Geral), sob orientação da professora Cristina Leite Garcez. Reuniu Conselho de Segurança, Tribunal Penal Internacional, Imprensa e Staff, precedidos pela pré-simulação em 05/09.",
+      startDate: new Date("2024-09-11T08:00:00-03:00"),
+      endDate: new Date("2024-09-13T18:00:00-03:00"),
+    },
     create: {
       year: 2024,
-      theme: "Diplomacia Estudantil e Reconstrução do Diálogo Multilateral",
+      theme: "Guerra do Iraque (CS) e Caso Jean Pierre Bemba (TPI)",
       description:
-        "Primeira edição da Simulação das Nações Unidas do Colégio Estadual Dr. Galdino do Valle Filho, reunindo delegações estudantis em debates sobre cooperação internacional, direitos humanos e sustentabilidade.",
-      startDate: new Date("2024-09-18T08:00:00-03:00"),
-      endDate: new Date("2024-09-20T18:00:00-03:00"),
+        "Edição inaugural da SINUGA no Colégio Estadual Dr. Galdino do Valle Filho (11 a 13 de setembro de 2024), fundada por Lucas Guimarães Martins (Secretário-Geral) e June Amorim de Abreu (Subsecretário-Geral), sob orientação da professora Cristina Leite Garcez. Reuniu Conselho de Segurança, Tribunal Penal Internacional, Imprensa e Staff, precedidos pela pré-simulação em 05/09.",
+      startDate: new Date("2024-09-11T08:00:00-03:00"),
+      endDate: new Date("2024-09-13T18:00:00-03:00"),
     },
   });
 
   const edition2025 = await prisma.edition.upsert({
     where: { year: 2025 },
-    update: {},
+    update: {
+      theme:
+        "Conflito Israel-Palestina (CS1), Guerra na Síria (CS2) e Caso Omar al-Bashir (TPI)",
+      description:
+        "Segunda edição da SINUGA (11, 17 e 18 de setembro de 2025), conduzida por Gabrielly Faria (Secretária-Geral) e Yasmim Anger (Subsecretária-Geral). Ampliou os debates para três comitês diplomáticos — CS1, CS2 e TPI — além de Imprensa, Jornal do Dia e Staff, com homenagem ao cofundador June Amorim de Abreu.",
+      startDate: new Date("2025-09-11T08:00:00-03:00"),
+      endDate: new Date("2025-09-18T18:00:00-03:00"),
+    },
     create: {
       year: 2025,
-      theme: "Justiça Climática, Soberania Alimentar e Cidades Resilientes",
+      theme:
+        "Conflito Israel-Palestina (CS1), Guerra na Síria (CS2) e Caso Omar al-Bashir (TPI)",
       description:
-        "Segunda edição da SINUGA, consolidando comitês históricos e conselhos especializados com foco nos desafios socioambientais contemporâneos.",
-      startDate: new Date("2025-09-24T08:00:00-03:00"),
-      endDate: new Date("2025-09-26T18:00:00-03:00"),
+        "Segunda edição da SINUGA (11, 17 e 18 de setembro de 2025), conduzida por Gabrielly Faria (Secretária-Geral) e Yasmim Anger (Subsecretária-Geral). Ampliou os debates para três comitês diplomáticos — CS1, CS2 e TPI — além de Imprensa, Jornal do Dia e Staff, com homenagem ao cofundador June Amorim de Abreu.",
+      startDate: new Date("2025-09-11T08:00:00-03:00"),
+      endDate: new Date("2025-09-18T18:00:00-03:00"),
     },
   });
 
   const edition2026 = await prisma.edition.upsert({
     where: { year: 2026 },
-    update: {},
+    update: {
+      theme:
+        "Operação Martelo da Meia-Noite (CSC), Crise do Canal de Suez (CSH) e Caso Netanyahu (TPI)",
+      description:
+        "Terceira edição da SINUGA (11, 14, 15 e 16 de setembro de 2026), liderada por Esther Malhard Folly (Secretária-Geral) e Kyara Schimidt (Subsecretária-Geral). Contou com o Conselho de Segurança Contemporâneo (CSC), o Conselho de Segurança Histórico (CSH — Crise de 1956), o Tribunal Penal Internacional (TPI), além do jornal SINUGA NEWS e equipe de Staff.",
+      startDate: new Date("2026-09-11T08:00:00-03:00"),
+      endDate: new Date("2026-09-16T18:00:00-03:00"),
+    },
     create: {
       year: 2026,
-      theme: "Governança Global, Inteligência Artificial e Direitos Fundamentais",
+      theme:
+        "Operação Martelo da Meia-Noite (CSC), Crise do Canal de Suez (CSH) e Caso Netanyahu (TPI)",
       description:
-        "Terceira edição da SINUGA no Colégio Estadual Dr. Galdino do Valle Filho, propondo resoluções sobre ética tecnológica, segurança internacional e equidade social.",
-      startDate: new Date("2026-09-22T08:00:00-03:00"),
-      endDate: new Date("2026-09-24T18:00:00-03:00"),
+        "Terceira edição da SINUGA (11, 14, 15 e 16 de setembro de 2026), liderada por Esther Malhard Folly (Secretária-Geral) e Kyara Schimidt (Subsecretária-Geral). Contou com o Conselho de Segurança Contemporâneo (CSC), o Conselho de Segurança Histórico (CSH — Crise de 1956), o Tribunal Penal Internacional (TPI), além do jornal SINUGA NEWS e equipe de Staff.",
+      startDate: new Date("2026-09-11T08:00:00-03:00"),
+      endDate: new Date("2026-09-16T18:00:00-03:00"),
     },
   });
 
@@ -73,7 +95,7 @@ async function main() {
     create: {
       id: "global",
       siteMode: "OCIOSO",
-      activeEditionId: edition2025.id,
+      activeEditionId: edition2026.id,
     },
   });
 
@@ -82,25 +104,28 @@ async function main() {
     await prisma.post.createMany({
       data: [
         {
-          title: "Cerimônia de Abertura reúne delegações no auditório principal",
+          title:
+            "Cerimônia de Abertura da III SINUGA reúne delegações na quadra do colégio",
           content:
-            "Com mesa diretora composta por estudantes do Ensino Médio, a abertura oficial destacou o papel da oratória e do consenso diplomático na formação cidadã.",
+            "Com mesa diretora conduzida por estudantes e banner oficial da III edição, a abertura marcou o início da pré-simulação e das sessões diplomáticas no Colégio Estadual Dr. Galdino do Valle Filho.",
           published: true,
           authorId: imprensaUser.id,
           editionId: edition2026.id,
         },
         {
-          title: "Conselho de Segurança inicia debates sobre infraestrutura crítica",
+          title:
+            "Conselho de Segurança Contemporâneo debate a Operação Martelo da Meia-Noite",
           content:
-            "Delegações apresentaram os primeiros documentos de posição tratando de proteção a redes civis e protocolos de resposta humanitária.",
+            "Delegações do CSC conduziram dez sessões de negociação intensa sob cenário de crise militar, resultando em menção honrosa aos Estados Unidos.",
           published: true,
           authorId: imprensaUser.id,
           editionId: edition2026.id,
         },
         {
-          title: "Comitê de Direitos Humanos aprova moção de redação conjunta",
+          title:
+            "II SINUGA homenageia o cofundador June Amorim de Abreu durante as sessões",
           content:
-            "Após duas horas de negociações informais, os blocos convergiram em torno de emendas sobre acesso à educação pública e inclusão digital.",
+            "A edição de 2025 celebrou a trajetória de June Amorim, primeiro Subsecretário-Geral da simulação, reforçando a continuidade estudantil do projeto.",
           published: true,
           authorId: imprensaUser.id,
           editionId: edition2025.id,
